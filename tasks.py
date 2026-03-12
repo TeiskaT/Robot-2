@@ -103,14 +103,14 @@ def store_receipt_as_pdf(order_number):
     page = browser.page()
     order_receipt_html = page.locator("#receipt").inner_html()
     # 2. Tallennetaan se PDF-tiedostoksi
-    pdf_path = f"output/receipts/receipt_{order_number}.pdf"
+    pdf_path = f"output/receipt_{order_number}.pdf"
     pdf.html_to_pdf(order_receipt_html, pdf_path)
     return pdf_path
 
 def screenshot_robot(order_number):
     page = browser.page()
     # Otetaan kuva robotin esikatselusta
-    screenshot_path = f"output/screenshots/robot_{order_number}.png"
+    screenshot_path = f"output/robot_{order_number}.png"
     page.locator("#robot-preview-image").screenshot(path=screenshot_path)
     return screenshot_path
 
@@ -123,6 +123,7 @@ def archive_receipts():
     # Pakataan koko kansio yhteen zip-tiedostoon
     # 'folder' on lähde ja 'archive_name' on lopputulos
     archive.archive_folder_with_zip(
-        folder="output/receipts",
+        folder="output",
         archive_name="output/receipts.zip"
+        include = "*.pdf"
     )
