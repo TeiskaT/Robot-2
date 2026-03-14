@@ -124,6 +124,6 @@ def archive_receipts():
     # 'folder' on lähde ja 'archive_name' on lopputulos
     archive.archive_folder_with_zip(
         folder="output",
-        archive_name="output/receipts.zip"
+        archive_name="output/receipts.zip",
         include = "*.pdf"
     )
